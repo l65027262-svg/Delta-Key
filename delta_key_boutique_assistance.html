@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delta Key - Boutique</title>
+<style>
+:root { --bg:#0e0e15; --surface:#171721; --surface2:#1d1d29; --line:#30303e; --text:#f4f3f8; --muted:#a6a4b3; --accent:#9a7cf5; --accent2:#c0afff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:Arial,sans-serif; line-height:1.6; }
+a { color:inherit; text-decoration:none; }
+header { background:rgba(14,14,21,.95); border-bottom:1px solid var(--line); padding:18px 7%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; }
+.logo { font-size:23px; font-weight:bold; color:var(--accent2); }
+nav { display:flex; gap:25px; align-items:center; }
+nav a { color:var(--muted); transition:.2s; }
+nav a:hover { color:white; }
+.container { width:86%; max-width:1150px; margin:auto; }
+.hero { text-align:center; padding:100px 15px 85px; background:radial-gradient(ellipse at top,#30204e 0%,transparent 65%); }
+.hero h1 { font-size:clamp(35px,6vw,58px); margin-bottom:15px; }
+.hero h1 span { color:var(--accent2); }
+.hero p { color:var(--muted); max-width:600px; margin:auto; }
+.btn { display:inline-block; border:0; border-radius:9px; padding:12px 20px; font-weight:bold; cursor:pointer; transition:.2s; font-size:14px; }
+.primary { background:var(--accent); color:white; }
+.primary:hover { background:#8564e8; transform:translateY(-2px); }
+.outline { border:1px solid var(--line); color:white; background:transparent; }
+.outline:hover { border-color:var(--accent); color:var(--accent2); }
+.hero .btn { margin-top:25px; }
+section { padding:65px 0; }
+.section-title { text-align:center; margin-bottom:35px; }
+.section-title h2 { font-size:32px; margin-bottom:8px; }
+.section-title p { color:var(--muted); }
+.products { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:25px; transition:.2s; }
+.card:hover { transform:translateY(-4px); border-color:var(--accent); }
+.card h3 { font-size:20px; margin-bottom:10px; }
+.card p { color:var(--muted); min-height:50px; }
+.meta { color:var(--muted); font-size:13px; margin-top:18px; }
+.price { font-size:27px; color:var(--accent2); font-weight:bold; margin:15px 0; }
+.buy-btn { width:100%; }
+.support-box { max-width:650px; margin:auto; background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:28px; }
+input,textarea,select { width:100%; padding:13px; margin:8px 0 16px; background:var(--surface2); border:1px solid var(--line); border-radius:8px; color:white; font:inherit; }
+textarea { min-height:120px; resize:vertical; }
+label { font-size:14px; color:var(--muted); }
+footer { text-align:center; padding:25px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+.modal-overlay { display:none; position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.78); padding:20px; align-items:center; justify-content:center; }
+.modal-overlay.active { display:flex; }
+.modal { width:100%; max-width:460px; background:var(--surface); border:1px solid var(--line); border-radius:17px; padding:27px; position:relative; box-shadow:0 15px 60px rgba(0,0,0,.5); animation:appear .2s ease; }
+@keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.modal h2 { font-size:25px; margin-bottom:5px; }
+.modal-description { color:var(--muted); font-size:14px; margin-bottom:22px; }
+.close-modal { position:absolute; right:17px; top:12px; border:0; background:transparent; color:var(--muted); font-size:27px; cursor:pointer; }
+.order-summary { background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:15px; margin-bottom:18px; display:flex; justify-content:space-between; gap:10px; }
+.order-summary strong { color:var(--accent2); }
+.modal .btn { width:100%; }
+.notice { font-size:12px; color:var(--muted); text-align:center; margin-top:14px; }
+#orderMessage { display:none; background:#25213a; border:1px solid var(--accent); color:var(--accent2); border-radius:9px; padding:12px; margin-top:15px; font-size:13px; }
+@media(max-width:760px) { header { padding:15px 5%; flex-wrap:wrap; gap:12px; } nav { gap:13px; font-size:13px; } .container { width:90%; } .products { grid-template-columns:1fr; } .hero { padding:75px 15px; } }
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DELTA KEY</div>
+<nav><a href="#accueil">Accueil</a><a href="#boutique">Boutique</a><a href="#assistance">Assistance</a><a href="connexion.html">Connexion</a></nav>
+</header>
+<main>
+<section class="hero" id="accueil"><div class="container">
+<h1>Bienvenue chez <span>Delta Key</span></h1>
+<p>Découvre notre boutique et retrouve les produits disponibles. Pour toute question, notre espace assistance est à ta disposition.</p>
+<a href="#boutique" class="btn primary">Découvrir la boutique</a>
+</div></section>
+<section id="boutique"><div class="container">
+<div class="section-title"><h2>Notre boutique</h2><p>Choisis le produit qui t'intéresse.</p></div>
+<div class="products">
+<article class="card"><h3>Blox Fruits — Script normal</h3><p>Découvre notre offre standard.</p><div class="meta">Produit numérique</div><div class="price">5 €</div><button class="btn primary buy-btn" onclick="openOrder('Blox Fruits — Script normal',5)">Acheter</button></article>
+<article class="card"><h3>Blox Fruits — Auto Farm complet</h3><p>Découvre notre offre complète.</p><div class="meta">Produit numérique</div><div class="price">10 €</div><button class="btn primary buy-btn" onclick="openOrder('Blox Fruits — Auto Farm complet',10)">Acheter</button></article>
+<article class="card"><h3>Blox Fruits — Auto Bounty Hunt</h3><p>Découvre notre offre avancée.</p><div class="meta">Produit numérique</div><div class="price">15 €</div><button class="btn primary buy-btn" onclick="openOrder('Blox Fruits — Auto Bounty Hunt',15)">Acheter</button></article>
+</div></div></section>
+<section id="assistance"><div class="container">
+<div class="section-title"><h2>Assistance</h2><p>Une question ? Tu peux nous contacter ici.</p></div>
+<form class="support-box" id="ticketForm">
+<label for="subject">Sujet</label><input id="subject" type="text" placeholder="Sujet de ta demande" required>
+<label for="email">Adresse e-mail</label><input id="email" type="email" placeholder="exemple@email.com" required>
+<label for="message">Message</label><textarea id="message" placeholder="Explique-nous ton problème..." required></textarea>
+<button class="btn primary" type="submit">Envoyer le ticket</button><p id="ticketFeedback" class="notice"></p>
+</form></div></section>
+</main>
+<footer>© 2026 Delta Key — Tous droits réservés.</footer>
+<div class="modal-overlay" id="orderModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<button class="close-modal" onclick="closeOrder()" aria-label="Fermer">×</button>
+<h2 id="modalTitle">Finaliser la commande</h2><p class="modal-description">Vérifie ton produit avant de continuer.</p>
+<div class="order-summary"><div><div class="meta">Produit sélectionné</div><strong id="selectedProduct"></strong></div><div><div class="meta">Prix</div><strong id="selectedPrice"></strong></div></div>
+<form id="orderForm">
+<label for="customerEmail">Ton adresse e-mail</label><input id="customerEmail" type="email" placeholder="exemple@email.com" required>
+<label for="paymentMethod">Moyen de paiement</label><select id="paymentMethod" required><option value="">Choisir un moyen de paiement</option><option value="PayPal">PayPal</option><option value="Paysafecard">Paysafecard</option></select>
+<button type="submit" class="btn primary">Continuer</button>
+</form>
+<div id="orderMessage"></div>
+<p class="notice">Démonstration : aucun paiement réel n'est effectué. Ne saisis aucune donnée bancaire ni aucun code de paiement ici.</p>
+</div></div>
+<script>
+const modal = document.getElementById("orderModal");
+let currentProduct = "";
+let currentPrice = 0;
+function openOrder(product,price) {
+ currentProduct=product; currentPrice=price;
+ document.getElementById("selectedProduct").textContent=product;
+ document.getElementById("selectedPrice").textContent=price+" €";
+ document.getElementById("orderMessage").style.display="none";
+ document.getElementById("orderForm").reset();
+ modal.classList.add("active");
+}
+function closeOrder(){modal.classList.remove("active");}
+modal.addEventListener("click",event=>{if(event.target===modal)closeOrder();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeOrder();});
+document.getElementById("orderForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const email=document.getElementById("customerEmail").value;
+ const payment=document.getElementById("paymentMethod").value;
+ const message=document.getElementById("orderMessage");
+ message.textContent="Commande préparée : "+currentProduct+" — "+currentPrice+" €. Moyen choisi : "+payment+". Le paiement en ligne n'est pas encore activé. Aucun paiement n'a été effectué.";
+ message.style.display="block";
+ console.log("Commande de démonstration :",{product:currentProduct,price:currentPrice,email:email,payment:payment});
+});
+document.getElementById("ticketForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ document.getElementById("ticketFeedback").textContent="Formulaire de démonstration : aucun ticket n'a été envoyé.";
+ this.reset();
+});
+</script>
+</body>
+</html>
